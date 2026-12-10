@@ -134,6 +134,19 @@ body {
 .case-formula .total { border-top: 0.5px solid rgba(0,0,0,0.1); display: block; padding-top: 6px; margin-top: 4px; }
 
 /* 工具本體 */
+.tz-note { margin: -4px 0 8px; font-size: 12px; color: #854F0B; line-height: 1.6; }
+.tz-note b { color: #A32D2D; }
+.jie-card { background: #FFF6E5; border: 0.5px solid rgba(133,79,11,0.25); }
+.jie-card .v { font-size: 20px; }
+.jie-warn { margin: 6px 0 0; font-size: 12px; color: #A32D2D; font-weight: 600; line-height: 1.6; }
+.jq-section { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+.jq-section h2 { font-size: 16px; margin: 0 0 6px; }
+.jq-section .jq-sub { font-size: 12px; color: #5f5e5a; margin: 0 0 10px; line-height: 1.7; }
+.jq-controls { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; }
+.jq-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.jq-table th, .jq-table td { padding: 6px 6px; border-bottom: 0.5px solid rgba(0,0,0,0.08); text-align: left; }
+.jq-table th { color: #5f5e5a; font-weight: 500; font-size: 12px; }
+.jq-table tr.lichun td:first-child { color: #A32D2D; font-weight: 600; }
 .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
 @media (max-width: 720px) { .panels { grid-template-columns: 1fr; } }
 
@@ -371,8 +384,8 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
           <span class="desc">飛星入斗、刻卦等精細推算(15 分鐘窗口,誤差佔比 1.6%,搭配中間值判讀)</span>
         </div>
         <div class="scope-row">
-          <span class="tag">✗ 不適用</span>
-          <span class="desc">節氣交時、易日邊界判讀(屬天文事件,請使用六日七分擇日法)</span>
+          <span class="tag">✓ 適用(月柱)</span>
+          <span class="desc">八字月柱、立春年柱的交節判斷(內建 1800–2100 十二節交節時刻表,依出生瞬間比對,精度 ±1 分)</span>
         </div>
         <div class="ref">
           📐 概念釐清:節氣是「太陽到達某黃經」的瞬間,屬<b>全球同步天文事件</b>,與觀測者經度無關,只與時區有關。經度真正影響的是「真太陽時」(太陽於當地頭頂正上方的時鐘時刻),屬命理時辰定位範疇。<br>
@@ -398,6 +411,10 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
           <td>NASA Espenak-Meeus ΔT 多項式<br><span class="sub">世界時 (UT) 與地球力學時 (TT) 之差,2026 年約 +75 秒,逐年增加</span></td>
         </tr>
         <tr>
+          <td>交節時刻</td>
+          <td>日本國立天文台「曆要項」(2010–2027 官方)、astronomy-engine 天文推算(其餘年份)<br><span class="sub">推算值與官方核對 528 筆全部 ±1 分內;抽查 NASA JPL Horizons 星曆</span></td>
+        </tr>
+        <tr>
           <td>時辰對照</td>
           <td>中國傳統十二時辰制<br><span class="sub">23 時起子時,每兩小時一時辰,共十二時辰</span></td>
         </tr>
@@ -413,8 +430,8 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
           <li>本工具採用 Jean Meeus 完整公式(§25 + ΔT 修正),均時差精度 ±7 秒。對時辰判斷(2 小時窗口)誤差佔比 0.10%;對刻判斷(15 分鐘窗口)誤差佔比 1.6%,搭配「中間值判讀」策略可完全吸收公式誤差</li>
           <li>城市經度為市中心參考值,若出生地遠離市中心,建議手動微調經度(0.1° 經度差約 24 秒時差)</li>
           <li>本工具不適用於毫秒級天文觀測,亦不適用於擇日學易日邊界判讀</li>
-          <li>夏令時間 (DST) 已透過 GMT 校正機制自動消除</li>
-          <li>歷史時期(如清朝、民國早期)的時區制度與現行不同,使用時需自行考量</li>
+          <li>選城市時,依出生日期與時間自動判斷當時的時區:是否實施夏令時間、當時的標準時(國際時區資料庫 IANA tzdata),例如台灣 1974 年夏令時間、1937–1945 年用日本時間。手動修改「時區」欄則以手動為準</li>
+          <li>尚未實施標準時的年代(台灣 1896 年以前、中國 1902 年以前等)時鐘以當地為準,使用時需自行考量</li>
         </ul>
       </div>
 
@@ -455,6 +472,7 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
         <div><label class="lbl">東/西</label><select id="hemA"><option value="E">東 E</option><option value="W">西 W</option></select></div>
         <div><label class="lbl">時區</label><input type="number" id="tzA" step="0.5" /></div>
       </div>
+      <p class="tz-note" id="tzNoteA"></p>
       <div class="result-card">
         <p class="l">真太陽時</p>
         <p class="v" id="resultA">—</p>
@@ -464,6 +482,12 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
         <p class="l">對應時辰</p>
         <p class="v" id="shichenA">—</p>
         <p class="m" id="shichenRangeA">—</p>
+      </div>
+      <div class="result-card jie-card">
+        <p class="l">月柱節氣（依出生瞬間比對交節時刻）</p>
+        <p class="v" id="jieA">—</p>
+        <p class="m" id="jieInfoA">—</p>
+        <p class="jie-warn" id="jieWarnA"></p>
       </div>
       <details class="steps"><summary>推算過程</summary><div class="step-text" id="stepsA"></div></details>
     </div>
@@ -494,6 +518,7 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
         <div><label class="lbl">東/西</label><select id="hemB"><option value="E">東 E</option><option value="W">西 W</option></select></div>
         <div><label class="lbl">時區</label><input type="number" id="tzB" step="0.5" /></div>
       </div>
+      <p class="tz-note" id="tzNoteB"></p>
       <div class="result-card">
         <p class="l" id="rangeLblB">真太陽時時辰</p>
         <p class="v" id="shichenB">—</p>
@@ -512,78 +537,332 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
     </div>
   </div>
 
+  <div class="jq-section">
+    <h2>📅 十二節交節時刻查詢（月柱分界）</h2>
+    <p class="jq-sub">交節是全球同一瞬間（太陽到達某個黃經），各地只是時鐘讀數不同。八字月柱以「節」為界：交節前出生屬上一個月，交節後屬新月；立春同時換年柱。
+    出生時間落在交節那一天、尤其同一個時辰內時，月柱取決於精確時刻，<b>請以出生證明的手錶時間、並確認當時是否實施夏令時間</b>。</p>
+    <div class="jq-controls">
+      <div><label class="lbl">西元年</label><input type="number" id="jqYear" min="1800" max="2100" style="width:96px" /></div>
+      <div><label class="lbl">出生地 國家/地區</label><select id="jqCountry"></select></div>
+      <div><label class="lbl">城市</label><select id="jqCity"></select></div>
+    </div>
+    <p class="jq-sub"><b>「當地手錶時間」是交節那一瞬間，該地時鐘（標準時間）顯示的時間</b>，用來跟出生證明上的時間直接比先後、決定月柱。
+    它<b>不是真太陽時</b>：同一個時區內（例如中國大陸全境都用 UTC+8），交節時各地時鐘顯示同一個時間，月柱判斷都一樣；
+    但各地真太陽時不同（例如烏魯木齊比北京慢約 1 小時 55 分，經度差 × 4 分），真太陽時只用來定<b>時辰</b>，請用上方換算器。</p>
+    <table class="jq-table" id="jqTable"></table>
+    <p class="jq-sub" style="margin-top:8px">資料：2010–2027 日本國立天文台「曆要項」官方時刻；其餘年份為 astronomy-engine 天文推算，與官方核對 528 筆全部 ±1 分內，並抽查 NASA JPL 星曆。完整資料見 <a href="jieqi12.js">jieqi12.js</a>（1800–2100）。</p>
+  </div>
+
   <div class="footer">
-    奉熙易理學研究所 · 真太陽時換算 v2.7 (Meeus 引擎) · 完全免費 · 純前端計算<br>
+    奉熙易理學研究所 · 真太陽時換算 v2.8 (Meeus 引擎＋交節時刻表) · 完全免費 · 純前端計算<br>
     <span style="opacity: 0.75;">原作者 Richard Lin · <a href="https://winnerich.com" style="color: inherit; text-decoration: none;">winnerich.com</a></span>
   </div>
 
 </div>
 
+<script src="jieqi12.js"></script>
 <script>
+// 城市資料由 fengxi/scripts/cities/sync-cities.js 產生（GeoNames 經度＋IANA 時區），勿手改
+// 城市資料由 fengxi/scripts/cities/sync-cities.js 產生（GeoNames 經度＋IANA 時區），勿手改
 const DATA = {
   '台灣': [
-    { name: '台北', lon: 121.5654, hem: 'E', tz: 8 }, { name: '新北', lon: 121.4628, hem: 'E', tz: 8 },
-    { name: '桃園', lon: 121.3010, hem: 'E', tz: 8 }, { name: '台中', lon: 120.6736, hem: 'E', tz: 8 },
-    { name: '台南', lon: 120.2270, hem: 'E', tz: 8 }, { name: '高雄', lon: 120.3014, hem: 'E', tz: 8 },
-    { name: '新竹', lon: 120.9647, hem: 'E', tz: 8 }, { name: '基隆', lon: 121.7419, hem: 'E', tz: 8 },
-    { name: '嘉義', lon: 120.4473, hem: 'E', tz: 8 }, { name: '宜蘭', lon: 121.7539, hem: 'E', tz: 8 },
-    { name: '花蓮', lon: 121.6075, hem: 'E', tz: 8 }, { name: '台東', lon: 121.1132, hem: 'E', tz: 8 },
-    { name: '澎湖', lon: 119.5793, hem: 'E', tz: 8 }, { name: '金門', lon: 118.3186, hem: 'E', tz: 8 }
+    { name: '台北', lon: 121.5264, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '新北', lon: 121.4672, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '桃園', lon: 121.297, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '台中', lon: 120.6839, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '台南', lon: 120.2051, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '高雄', lon: 120.3133, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '基隆', lon: 121.7409, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '新竹', lon: 120.9686, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '嘉義', lon: 120.4489, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '苗栗', lon: 120.8237, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '彰化', lon: 120.5512, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '南投', lon: 120.6639, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '雲林斗六', lon: 120.5433, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '屏東', lon: 120.4881, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '宜蘭', lon: 121.753, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '花蓮', lon: 121.6044, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '台東', lon: 121.1446, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '澎湖馬公', lon: 119.5863, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '金門', lon: 118.3171, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '馬祖南竿', lon: 119.9328, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '淡水', lon: 121.4429, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '三重', lon: 121.4923, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '新莊', lon: 121.4506, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '中壢', lon: 121.2403, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '竹北', lon: 121.0078, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '竹東', lon: 121.0908, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '頭份', lon: 120.9094, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '竹南', lon: 120.8776, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '苑裡', lon: 120.6536, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '通霄', lon: 120.6797, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '豐原', lon: 120.7169, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '大甲', lon: 120.6222, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '清水', lon: 120.5681, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '員林', lon: 120.5761, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '鹿港', lon: 120.4335, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '草屯', lon: 120.6877, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '埔里', lon: 120.9695, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '虎尾', lon: 120.4335, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '北港', lon: 120.3016, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '朴子', lon: 120.2453, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '新營', lon: 120.3106, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '麻豆', lon: 120.2497, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '鳳山', lon: 120.3613, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '岡山', lon: 120.2914, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '旗山', lon: 120.4822, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '潮州', lon: 120.55, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '東港', lon: 120.4493, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '恆春', lon: 120.7439, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '羅東', lon: 121.7712, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '蘇澳', lon: 121.8522, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '玉里', lon: 121.3167, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '關山', lon: 121.1628, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '綠島', lon: 121.4833, hem: 'E', tz: 8, zone: 'Asia/Taipei' },
+    { name: '蘭嶼', lon: 121.5383, hem: 'E', tz: 8, zone: 'Asia/Taipei' }
   ],
   '中國': [
-    { name: '北京', lon: 116.4074, hem: 'E', tz: 8 }, { name: '上海', lon: 121.4737, hem: 'E', tz: 8 },
-    { name: '廣州', lon: 113.2644, hem: 'E', tz: 8 }, { name: '深圳', lon: 114.0579, hem: 'E', tz: 8 },
-    { name: '成都', lon: 104.0668, hem: 'E', tz: 8 }, { name: '重慶', lon: 106.5516, hem: 'E', tz: 8 },
-    { name: '杭州', lon: 120.1551, hem: 'E', tz: 8 }, { name: '南京', lon: 118.7969, hem: 'E', tz: 8 },
-    { name: '武漢', lon: 114.3055, hem: 'E', tz: 8 }, { name: '西安', lon: 108.9398, hem: 'E', tz: 8 },
-    { name: '青島', lon: 120.3826, hem: 'E', tz: 8 }, { name: '廈門', lon: 118.0894, hem: 'E', tz: 8 },
-    { name: '哈爾濱', lon: 126.6425, hem: 'E', tz: 8 }, { name: '長春', lon: 125.3245, hem: 'E', tz: 8 },
-    { name: '瀋陽', lon: 123.4315, hem: 'E', tz: 8 }, { name: '昆明', lon: 102.8329, hem: 'E', tz: 8 },
-    { name: '烏魯木齊', lon: 87.6168, hem: 'E', tz: 8 }, { name: '拉薩', lon: 91.1409, hem: 'E', tz: 8 }
+    { name: '北京', lon: 116.3972, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '天津', lon: 117.1767, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '上海', lon: 121.4581, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '重慶', lon: 106.5577, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '石家莊', lon: 114.4786, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '太原', lon: 112.5603, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '呼和浩特', lon: 111.6522, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '瀋陽', lon: 123.4328, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '大連', lon: 121.6022, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '長春', lon: 125.3228, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '哈爾濱', lon: 126.65, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '南京', lon: 118.7778, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '蘇州', lon: 120.5954, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '無錫', lon: 120.2886, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '杭州', lon: 120.1614, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '寧波', lon: 121.5495, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '溫州', lon: 120.6668, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '合肥', lon: 117.2808, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '福州', lon: 119.3061, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '廈門', lon: 118.0819, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '泉州', lon: 118.5858, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '漳州', lon: 117.6556, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '南昌', lon: 115.8531, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '濟南', lon: 116.9972, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '青島', lon: 120.3804, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '鄭州', lon: 113.6486, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '武漢', lon: 114.2667, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '長沙', lon: 112.9709, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '廣州', lon: 113.25, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '深圳', lon: 114.0683, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '東莞', lon: 113.7487, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '佛山', lon: 113.1315, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '珠海', lon: 113.5678, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '汕頭', lon: 116.6788, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '潮州', lon: 116.6226, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '梅州', lon: 116.1177, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '南寧', lon: 108.3167, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '桂林', lon: 110.2964, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '海口', lon: 110.3465, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '三亞', lon: 109.5095, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '成都', lon: 104.0667, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '貴陽', lon: 106.7167, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '昆明', lon: 102.7183, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '拉薩', lon: 91.1, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '西安', lon: 108.9286, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '蘭州', lon: 103.8399, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '西寧', lon: 101.7574, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '銀川', lon: 106.2731, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '烏魯木齊', lon: 87.6005, hem: 'E', tz: 8, zone: 'Asia/Shanghai' },
+    { name: '喀什', lon: 75.9868, hem: 'E', tz: 8, zone: 'Asia/Shanghai' }
   ],
   '香港澳門': [
-    { name: '香港', lon: 114.1694, hem: 'E', tz: 8 }, { name: '澳門', lon: 113.5439, hem: 'E', tz: 8 }
+    { name: '香港', lon: 114.1747, hem: 'E', tz: 8, zone: 'Asia/Hong_Kong' },
+    { name: '澳門', lon: 113.5461, hem: 'E', tz: 8, zone: 'Asia/Macau' }
   ],
   '日本': [
-    { name: '東京', lon: 139.6917, hem: 'E', tz: 9 }, { name: '大阪', lon: 135.5023, hem: 'E', tz: 9 },
-    { name: '京都', lon: 135.7681, hem: 'E', tz: 9 }, { name: '名古屋', lon: 136.9066, hem: 'E', tz: 9 },
-    { name: '橫濱', lon: 139.6380, hem: 'E', tz: 9 }, { name: '札幌', lon: 141.3545, hem: 'E', tz: 9 },
-    { name: '福岡', lon: 130.4017, hem: 'E', tz: 9 }, { name: '神戶', lon: 135.1955, hem: 'E', tz: 9 },
-    { name: '沖繩', lon: 127.6809, hem: 'E', tz: 9 }
+    { name: '東京', lon: 139.6917, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '橫濱', lon: 139.65, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '大阪', lon: 135.5011, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '京都', lon: 135.7539, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '神戶', lon: 135.183, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '名古屋', lon: 136.9064, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '札幌', lon: 141.35, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '仙台', lon: 140.8667, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '廣島', lon: 132.45, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '福岡', lon: 130.4167, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '鹿兒島', lon: 130.55, hem: 'E', tz: 9, zone: 'Asia/Tokyo' },
+    { name: '沖繩', lon: 127.6785, hem: 'E', tz: 9, zone: 'Asia/Tokyo' }
   ],
   '韓國': [
-    { name: '首爾', lon: 126.9780, hem: 'E', tz: 9 }, { name: '釜山', lon: 129.0756, hem: 'E', tz: 9 },
-    { name: '仁川', lon: 126.7052, hem: 'E', tz: 9 }, { name: '濟州', lon: 126.5312, hem: 'E', tz: 9 }
+    { name: '首爾', lon: 126.9784, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '仁川', lon: 126.7052, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '大田', lon: 127.3848, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '大邱', lon: 128.6012, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '光州', lon: 126.9156, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '釜山', lon: 129.03, hem: 'E', tz: 9, zone: 'Asia/Seoul' },
+    { name: '濟州', lon: 126.5219, hem: 'E', tz: 9, zone: 'Asia/Seoul' }
   ],
-  '東南亞': [
-    { name: '新加坡', lon: 103.8198, hem: 'E', tz: 8 }, { name: '吉隆坡', lon: 101.6869, hem: 'E', tz: 8 },
-    { name: '曼谷', lon: 100.5018, hem: 'E', tz: 7 }, { name: '雅加達', lon: 106.8456, hem: 'E', tz: 7 },
-    { name: '馬尼拉', lon: 120.9842, hem: 'E', tz: 8 }, { name: '胡志明市', lon: 106.6297, hem: 'E', tz: 7 },
-    { name: '河內', lon: 105.8542, hem: 'E', tz: 7 }
+  '新加坡': [
+    { name: '新加坡', lon: 103.8501, hem: 'E', tz: 8, zone: 'Asia/Singapore' }
+  ],
+  '馬來西亞': [
+    { name: '吉隆坡', lon: 101.6865, hem: 'E', tz: 8, zone: 'Asia/Kuala_Lumpur' },
+    { name: '檳城喬治市', lon: 100.3354, hem: 'E', tz: 8, zone: 'Asia/Kuala_Lumpur' },
+    { name: '怡保', lon: 101.0829, hem: 'E', tz: 8, zone: 'Asia/Kuala_Lumpur' },
+    { name: '馬六甲', lon: 102.2405, hem: 'E', tz: 8, zone: 'Asia/Kuala_Lumpur' },
+    { name: '新山', lon: 103.7578, hem: 'E', tz: 8, zone: 'Asia/Kuala_Lumpur' },
+    { name: '古晉', lon: 110.3333, hem: 'E', tz: 8, zone: 'Asia/Kuching' },
+    { name: '詩巫', lon: 111.8167, hem: 'E', tz: 8, zone: 'Asia/Kuching' },
+    { name: '美里', lon: 113.9916, hem: 'E', tz: 8, zone: 'Asia/Kuching' },
+    { name: '亞庇', lon: 116.0724, hem: 'E', tz: 8, zone: 'Asia/Kuching' },
+    { name: '山打根', lon: 118.1179, hem: 'E', tz: 8, zone: 'Asia/Kuching' }
+  ],
+  '印尼': [
+    { name: '雅加達', lon: 106.8451, hem: 'E', tz: 7, zone: 'Asia/Jakarta' },
+    { name: '萬隆', lon: 107.6069, hem: 'E', tz: 7, zone: 'Asia/Jakarta' },
+    { name: '三寶瓏', lon: 110.4208, hem: 'E', tz: 7, zone: 'Asia/Jakarta' },
+    { name: '泗水', lon: 112.7508, hem: 'E', tz: 7, zone: 'Asia/Jakarta' },
+    { name: '棉蘭', lon: 98.6667, hem: 'E', tz: 7, zone: 'Asia/Jakarta' },
+    { name: '坤甸', lon: 109.325, hem: 'E', tz: 7, zone: 'Asia/Pontianak' },
+    { name: '峇里島登巴薩', lon: 115.2167, hem: 'E', tz: 8, zone: 'Asia/Makassar' },
+    { name: '望加錫', lon: 119.4319, hem: 'E', tz: 8, zone: 'Asia/Makassar' }
+  ],
+  '泰國': [
+    { name: '曼谷', lon: 100.5014, hem: 'E', tz: 7, zone: 'Asia/Bangkok' },
+    { name: '清邁', lon: 98.9847, hem: 'E', tz: 7, zone: 'Asia/Bangkok' },
+    { name: '合艾', lon: 100.4767, hem: 'E', tz: 7, zone: 'Asia/Bangkok' },
+    { name: '普吉', lon: 98.3981, hem: 'E', tz: 7, zone: 'Asia/Bangkok' }
+  ],
+  '越南': [
+    { name: '河內', lon: 105.8412, hem: 'E', tz: 7, zone: 'Asia/Bangkok' },
+    { name: '峴港', lon: 108.2208, hem: 'E', tz: 7, zone: 'Asia/Ho_Chi_Minh' },
+    { name: '胡志明市', lon: 106.6297, hem: 'E', tz: 7, zone: 'Asia/Ho_Chi_Minh' }
+  ],
+  '菲律賓': [
+    { name: '馬尼拉', lon: 120.9822, hem: 'E', tz: 8, zone: 'Asia/Manila' },
+    { name: '宿霧', lon: 123.8907, hem: 'E', tz: 8, zone: 'Asia/Manila' },
+    { name: '達沃', lon: 125.6128, hem: 'E', tz: 8, zone: 'Asia/Manila' }
+  ],
+  '其他東南亞': [
+    { name: '仰光', lon: 96.1561, hem: 'E', tz: 6.5, zone: 'Asia/Yangon' },
+    { name: '曼德勒', lon: 96.0836, hem: 'E', tz: 6.5, zone: 'Asia/Yangon' },
+    { name: '金邊', lon: 104.916, hem: 'E', tz: 7, zone: 'Asia/Phnom_Penh' },
+    { name: '永珍', lon: 102.6, hem: 'E', tz: 7, zone: 'Asia/Vientiane' },
+    { name: '斯里巴卡旺', lon: 114.9401, hem: 'E', tz: 8, zone: 'Asia/Brunei' }
   ],
   '美國': [
-    { name: '紐約', lon: 74.0060, hem: 'W', tz: -5 }, { name: '洛杉磯', lon: 118.2437, hem: 'W', tz: -8 },
-    { name: '舊金山', lon: 122.4194, hem: 'W', tz: -8 }, { name: '芝加哥', lon: 87.6298, hem: 'W', tz: -6 },
-    { name: '休士頓', lon: 95.3698, hem: 'W', tz: -6 }, { name: '西雅圖', lon: 122.3321, hem: 'W', tz: -8 },
-    { name: '波士頓', lon: 71.0589, hem: 'W', tz: -5 }, { name: '華盛頓DC', lon: 77.0369, hem: 'W', tz: -5 },
-    { name: '邁阿密', lon: 80.1918, hem: 'W', tz: -5 }, { name: '拉斯維加斯', lon: 115.1398, hem: 'W', tz: -8 },
-    { name: '夏威夷檀香山', lon: 157.8583, hem: 'W', tz: -10 }, { name: '阿拉斯加安克拉治', lon: 149.9003, hem: 'W', tz: -9 }
+    { name: '紐約', lon: 74.006, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '波士頓', lon: 71.0598, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '費城', lon: 75.1636, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '華盛頓DC', lon: 77.0364, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '亞特蘭大', lon: 84.388, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '邁阿密', lon: 80.1937, hem: 'W', tz: -5, zone: 'America/New_York' },
+    { name: '底特律', lon: 83.0457, hem: 'W', tz: -5, zone: 'America/Detroit' },
+    { name: '芝加哥', lon: 87.65, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '明尼亞波利斯', lon: 93.2638, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '休士頓', lon: 95.3633, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '達拉斯', lon: 96.8067, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '奧斯汀', lon: 97.7431, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '紐奧良', lon: 90.0751, hem: 'W', tz: -6, zone: 'America/Chicago' },
+    { name: '丹佛', lon: 104.9847, hem: 'W', tz: -7, zone: 'America/Denver' },
+    { name: '鳳凰城', lon: 112.074, hem: 'W', tz: -7, zone: 'America/Phoenix' },
+    { name: '鹽湖城', lon: 111.891, hem: 'W', tz: -7, zone: 'America/Denver' },
+    { name: '拉斯維加斯', lon: 115.1372, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '洛杉磯', lon: 118.2437, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '聖地牙哥', lon: 117.1647, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '舊金山', lon: 122.4194, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '聖荷西', lon: 121.895, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '西雅圖', lon: 122.3321, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '波特蘭', lon: 122.6762, hem: 'W', tz: -8, zone: 'America/Los_Angeles' },
+    { name: '夏威夷檀香山', lon: 157.8583, hem: 'W', tz: -10, zone: 'Pacific/Honolulu' },
+    { name: '阿拉斯加安克拉治', lon: 149.9003, hem: 'W', tz: -9, zone: 'America/Anchorage' }
   ],
   '加拿大': [
-    { name: '多倫多', lon: 79.3832, hem: 'W', tz: -5 }, { name: '溫哥華', lon: 123.1207, hem: 'W', tz: -8 },
-    { name: '蒙特婁', lon: 73.5673, hem: 'W', tz: -5 }, { name: '渥太華', lon: 75.6972, hem: 'W', tz: -5 }
+    { name: '多倫多', lon: 79.3839, hem: 'W', tz: -5, zone: 'America/Toronto' },
+    { name: '渥太華', lon: 75.6981, hem: 'W', tz: -5, zone: 'America/Toronto' },
+    { name: '蒙特婁', lon: 73.5878, hem: 'W', tz: -5, zone: 'America/Toronto' },
+    { name: '魁北克市', lon: 71.2145, hem: 'W', tz: -5, zone: 'America/Toronto' },
+    { name: '哈利法克斯', lon: 63.5769, hem: 'W', tz: -4, zone: 'America/Halifax' },
+    { name: '溫尼伯', lon: 97.147, hem: 'W', tz: -6, zone: 'America/Winnipeg' },
+    { name: '卡加利', lon: 114.0853, hem: 'W', tz: -7, zone: 'America/Edmonton' },
+    { name: '愛德蒙頓', lon: 113.4687, hem: 'W', tz: -7, zone: 'America/Edmonton' },
+    { name: '溫哥華', lon: 123.1193, hem: 'W', tz: -8, zone: 'America/Vancouver' },
+    { name: '維多利亞', lon: 123.3515, hem: 'W', tz: -8, zone: 'America/Vancouver' }
+  ],
+  '中南美': [
+    { name: '墨西哥城', lon: 99.1277, hem: 'W', tz: -6, zone: 'America/Mexico_City' },
+    { name: '聖保羅', lon: 46.6361, hem: 'W', tz: -3, zone: 'America/Sao_Paulo' },
+    { name: '里約熱內盧', lon: 43.1822, hem: 'W', tz: -3, zone: 'America/Sao_Paulo' },
+    { name: '布宜諾斯艾利斯', lon: 58.3772, hem: 'W', tz: -3, zone: 'America/Argentina/Buenos_Aires' },
+    { name: '聖地牙哥（智利）', lon: 70.6483, hem: 'W', tz: -4, zone: 'America/Santiago' },
+    { name: '利馬', lon: 77.0282, hem: 'W', tz: -5, zone: 'America/Lima' },
+    { name: '波哥大', lon: 74.0817, hem: 'W', tz: -5, zone: 'America/Bogota' },
+    { name: '巴拿馬市', lon: 79.5197, hem: 'W', tz: -5, zone: 'America/Panama' }
   ],
   '歐洲': [
-    { name: '倫敦', lon: 0.1276, hem: 'W', tz: 0 }, { name: '巴黎', lon: 2.3522, hem: 'E', tz: 1 },
-    { name: '柏林', lon: 13.4050, hem: 'E', tz: 1 }, { name: '羅馬', lon: 12.4964, hem: 'E', tz: 1 },
-    { name: '馬德里', lon: 3.7038, hem: 'W', tz: 1 }, { name: '阿姆斯特丹', lon: 4.9041, hem: 'E', tz: 1 },
-    { name: '蘇黎世', lon: 8.5417, hem: 'E', tz: 1 }, { name: '維也納', lon: 16.3738, hem: 'E', tz: 1 },
-    { name: '莫斯科', lon: 37.6173, hem: 'E', tz: 3 }, { name: '伊斯坦堡', lon: 28.9784, hem: 'E', tz: 3 }
+    { name: '倫敦', lon: 0.1257, hem: 'W', tz: 0, zone: 'Europe/London' },
+    { name: '曼徹斯特', lon: 2.2374, hem: 'W', tz: 0, zone: 'Europe/London' },
+    { name: '愛丁堡', lon: 3.1965, hem: 'W', tz: 0, zone: 'Europe/London' },
+    { name: '都柏林', lon: 6.2489, hem: 'W', tz: 0, zone: 'Europe/Dublin' },
+    { name: '巴黎', lon: 2.3488, hem: 'E', tz: 1, zone: 'Europe/Paris' },
+    { name: '布魯塞爾', lon: 4.3488, hem: 'E', tz: 1, zone: 'Europe/Brussels' },
+    { name: '阿姆斯特丹', lon: 4.8897, hem: 'E', tz: 1, zone: 'Europe/Amsterdam' },
+    { name: '柏林', lon: 13.4105, hem: 'E', tz: 1, zone: 'Europe/Berlin' },
+    { name: '法蘭克福', lon: 8.6842, hem: 'E', tz: 1, zone: 'Europe/Berlin' },
+    { name: '慕尼黑', lon: 11.5755, hem: 'E', tz: 1, zone: 'Europe/Berlin' },
+    { name: '蘇黎世', lon: 8.55, hem: 'E', tz: 1, zone: 'Europe/Zurich' },
+    { name: '維也納', lon: 16.3721, hem: 'E', tz: 1, zone: 'Europe/Vienna' },
+    { name: '羅馬', lon: 12.5113, hem: 'E', tz: 1, zone: 'Europe/Rome' },
+    { name: '米蘭', lon: 9.1895, hem: 'E', tz: 1, zone: 'Europe/Rome' },
+    { name: '馬德里', lon: 3.7026, hem: 'W', tz: 1, zone: 'Europe/Madrid' },
+    { name: '巴塞隆納', lon: 2.159, hem: 'E', tz: 1, zone: 'Europe/Madrid' },
+    { name: '里斯本', lon: 9.1498, hem: 'W', tz: 0, zone: 'Europe/Lisbon' },
+    { name: '哥本哈根', lon: 12.5655, hem: 'E', tz: 1, zone: 'Europe/Copenhagen' },
+    { name: '奧斯陸', lon: 10.7461, hem: 'E', tz: 1, zone: 'Europe/Oslo' },
+    { name: '斯德哥爾摩', lon: 18.0687, hem: 'E', tz: 1, zone: 'Europe/Stockholm' },
+    { name: '赫爾辛基', lon: 24.9355, hem: 'E', tz: 2, zone: 'Europe/Helsinki' },
+    { name: '華沙', lon: 21.0118, hem: 'E', tz: 1, zone: 'Europe/Warsaw' },
+    { name: '布拉格', lon: 14.4208, hem: 'E', tz: 1, zone: 'Europe/Prague' },
+    { name: '布達佩斯', lon: 19.0405, hem: 'E', tz: 1, zone: 'Europe/Budapest' },
+    { name: '雅典', lon: 23.7278, hem: 'E', tz: 2, zone: 'Europe/Athens' },
+    { name: '伊斯坦堡', lon: 28.9497, hem: 'E', tz: 3, zone: 'Europe/Istanbul' },
+    { name: '莫斯科', lon: 37.6178, hem: 'E', tz: 3, zone: 'Europe/Moscow' }
+  ],
+  '中東南亞': [
+    { name: '杜拜', lon: 55.3093, hem: 'E', tz: 4, zone: 'Asia/Dubai' },
+    { name: '阿布達比', lon: 54.397, hem: 'E', tz: 4, zone: 'Asia/Dubai' },
+    { name: '杜哈', lon: 51.531, hem: 'E', tz: 3, zone: 'Asia/Qatar' },
+    { name: '利雅德', lon: 46.7219, hem: 'E', tz: 3, zone: 'Asia/Riyadh' },
+    { name: '特拉維夫', lon: 34.7806, hem: 'E', tz: 2, zone: 'Asia/Jerusalem' },
+    { name: '德黑蘭', lon: 51.4215, hem: 'E', tz: 3.5, zone: 'Asia/Tehran' },
+    { name: '新德里', lon: 77.2148, hem: 'E', tz: 5.5, zone: 'Asia/Kolkata' },
+    { name: '孟買', lon: 72.8826, hem: 'E', tz: 5.5, zone: 'Asia/Kolkata' },
+    { name: '加爾各答', lon: 88.363, hem: 'E', tz: 5.5, zone: 'Asia/Kolkata' },
+    { name: '班加羅爾', lon: 77.5937, hem: 'E', tz: 5.5, zone: 'Asia/Kolkata' },
+    { name: '喀拉蚩', lon: 67.0104, hem: 'E', tz: 5, zone: 'Asia/Karachi' },
+    { name: '達卡', lon: 90.4074, hem: 'E', tz: 6, zone: 'Asia/Dhaka' },
+    { name: '可倫坡', lon: 79.8487, hem: 'E', tz: 5.5, zone: 'Asia/Colombo' },
+    { name: '加德滿都', lon: 85.3206, hem: 'E', tz: 5.75, zone: 'Asia/Kathmandu' }
+  ],
+  '非洲': [
+    { name: '開羅', lon: 31.2497, hem: 'E', tz: 2, zone: 'Africa/Cairo' },
+    { name: '奈洛比', lon: 36.8167, hem: 'E', tz: 3, zone: 'Africa/Nairobi' },
+    { name: '拉哥斯', lon: 3.3947, hem: 'E', tz: 1, zone: 'Africa/Lagos' },
+    { name: '約翰尼斯堡', lon: 28.0436, hem: 'E', tz: 2, zone: 'Africa/Johannesburg' },
+    { name: '開普敦', lon: 18.4232, hem: 'E', tz: 2, zone: 'Africa/Johannesburg' },
+    { name: '模里西斯路易港', lon: 57.4989, hem: 'E', tz: 4, zone: 'Indian/Mauritius' }
   ],
   '澳紐': [
-    { name: '雪梨', lon: 151.2093, hem: 'E', tz: 10 }, { name: '墨爾本', lon: 144.9631, hem: 'E', tz: 10 },
-    { name: '布里斯本', lon: 153.0251, hem: 'E', tz: 10 }, { name: '伯斯', lon: 115.8605, hem: 'E', tz: 8 },
-    { name: '奧克蘭', lon: 174.7633, hem: 'E', tz: 12 }, { name: '威靈頓', lon: 174.7762, hem: 'E', tz: 12 }
+    { name: '雪梨', lon: 151.2073, hem: 'E', tz: 10, zone: 'Australia/Sydney' },
+    { name: '墨爾本', lon: 144.9633, hem: 'E', tz: 10, zone: 'Australia/Melbourne' },
+    { name: '布里斯本', lon: 153.0281, hem: 'E', tz: 10, zone: 'Australia/Brisbane' },
+    { name: '黃金海岸', lon: 153.4309, hem: 'E', tz: 10, zone: 'Australia/Brisbane' },
+    { name: '阿德萊德', lon: 138.5986, hem: 'E', tz: 9.5, zone: 'Australia/Adelaide' },
+    { name: '坎培拉', lon: 149.1281, hem: 'E', tz: 10, zone: 'Australia/Sydney' },
+    { name: '伯斯', lon: 115.8614, hem: 'E', tz: 8, zone: 'Australia/Perth' },
+    { name: '達爾文', lon: 130.8419, hem: 'E', tz: 9.5, zone: 'Australia/Darwin' },
+    { name: '荷巴特', lon: 147.3294, hem: 'E', tz: 10, zone: 'Australia/Hobart' },
+    { name: '奧克蘭', lon: 174.7635, hem: 'E', tz: 12, zone: 'Pacific/Auckland' },
+    { name: '威靈頓', lon: 174.7756, hem: 'E', tz: 12, zone: 'Pacific/Auckland' },
+    { name: '基督城', lon: 172.6333, hem: 'E', tz: 12, zone: 'Pacific/Auckland' }
   ]
 };
 
@@ -670,6 +949,49 @@ const SHICHEN = [
   { name: '亥時', range: '21:00–23:00', start: 21, end: 23 }
 ];
 
+// ── 12-10：每個城市帶國際時區名稱（DATA 的 zone，IANA），依日期自動判斷夏令時間與當時的標準時 ──
+// 某時區在某一瞬間（UTC 毫秒）的 UTC 偏移（小時）
+function zoneOffsetAt(zone, utcMs) {
+  try {
+    const v = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' })
+      .formatToParts(new Date(utcMs)).find(p => p.type === 'timeZoneName').value;
+    const m = v.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+    if (m) return (m[1] === '-' ? -1 : 1) * (parseInt(m[2], 10) + (m[3] ? parseInt(m[3], 10) : 0) / 60);
+    return /GMT$/.test(v) ? 0 : null;
+  } catch (e) { return null; }
+}
+// 當地手錶日期＋時間（分鐘）→ 當時的 UTC 偏移（夏令時間切換日也正確）
+function zoneOffsetLocal(zone, y, m, d, minutes) {
+  const local = Date.UTC(y, m - 1, d) + minutes * 60000;
+  let o = zoneOffsetAt(zone, local);
+  if (o === null) return null;
+  for (let k = 0; k < 2; k++) { const o2 = zoneOffsetAt(zone, local - o * 3600000); if (o2 === null || o2 === o) break; o = o2; }
+  return o;
+}
+function zoneStdOffset(zone, y) {   // 該年標準時（冬、夏兩個偏移取小者）
+  const a = zoneOffsetAt(zone, Date.UTC(y, 0, 15, 12)), b = zoneOffsetAt(zone, Date.UTC(y, 6, 15, 12));
+  return (a === null || b === null) ? null : Math.min(a, b);
+}
+const utcTxt = v => `UTC${v >= 0 ? '+' : '−'}${Math.abs(v)}`;
+function zoneNote(zone, y, off) {   // 夏令時間／舊標準時 說明
+  const std = zoneStdOffset(zone, y), nowStd = zoneStdOffset(zone, new Date().getFullYear());
+  const a = [];
+  if (std !== null && off > std) a.push(`<b>當時實施夏令時間</b>（${utcTxt(off)}）：手錶比標準時間（${utcTxt(std)}）快 ${off - std} 小時，計算時已扣回`);
+  if (std !== null && nowStd !== null && std !== nowStd) a.push(`當時當地標準時是 <b>${utcTxt(std)}</b>（現在是 ${utcTxt(nowStd)}）${zone === 'Asia/Taipei' && std === 9 ? '，台灣 1937–1945 年用日本時間' : ''}`);
+  return a.join('；');
+}
+// 依城市時區＋日期時間自動填「時區」欄並寫說明；手動改過時區欄（zone 清空）則照手動
+function autoTz(side, y, m, d, minutes) {
+  const el = document.getElementById('tz' + side), note = document.getElementById('tzNote' + side);
+  const zone = el.dataset.zone || '';
+  if (!zone) { if (note) note.innerHTML = el.dataset.manual ? '時區為手動輸入（不自動判斷夏令時間）' : ''; return { tz: parseFloat(el.value) || 0, zone: '' }; }
+  const o = zoneOffsetLocal(zone, y, m, d, minutes);
+  if (o === null) return { tz: parseFloat(el.value) || 0, zone: '' };
+  el.value = o;
+  if (note) note.innerHTML = zoneNote(zone, y, o) || `${utcTxt(o)}（當時無夏令時間）`;
+  return { tz: o, zone };
+}
+
 function pad(n) { return String(n).padStart(2, '0'); }
 function fmtMin(t) { const s = t < 0 ? -1 : 1; const a = Math.abs(t); const h = Math.floor(a / 60); const m = Math.round(a % 60); return (s < 0 ? '−' : '') + (h > 0 ? `${h}小時` : '') + `${m}分鐘`; }
 function minutesFromHM(hm) { const [h, m] = hm.split(':').map(Number); return h * 60 + m; }
@@ -711,6 +1033,8 @@ function applyCity(cid, sid, lid, hid, tid) {
     document.getElementById(lid).value = c.lon;
     document.getElementById(hid).value = c.hem;
     document.getElementById(tid).value = c.tz;
+    document.getElementById(tid).dataset.zone = c.zone || '';
+    document.getElementById(tid).dataset.manual = '';
   }
 }
 
@@ -786,6 +1110,7 @@ function locateMe(side) {
         tzNote = ` · 時區概估 UTC${useOff >= 0 ? '+' : ''}${useOff}(請確認)`;
       }
       document.getElementById('tz' + side).value = useOff;
+      document.getElementById('tz' + side).dataset.zone = (deviceOff !== null && useOff === deviceOff) ? ianaTz : '';
 
       // 城市下拉動態加「目前位置」選項並選中
       const citySel = document.getElementById('city' + side);
@@ -816,16 +1141,63 @@ function locateMe(side) {
   );
 }
 
+// ── 交節（月柱）判斷：出生瞬間（UTC 毫秒）跟十二節交節瞬間比 ──
+const GAN10 = '甲乙丙丁戊己庚辛壬癸', ZHI12 = '子丑寅卯辰巳午未申酉戌亥';
+function jieList(y) {               // 該年 12 節 → [{i, utc}]
+  const d = (typeof JIEQI12 !== 'undefined') && JIEQI12.data[y];
+  if (!d) return null;
+  return JIEQI12.names.map((n, i) => ({ i, y, utc: Date.UTC(y, d[i*4]-1, d[i*4+1], d[i*4+2], d[i*4+3]) - 8*3600000 }));
+}
+function fmtTzTime(utc, tz) {        // UTC 毫秒 → 某時區的 "YYYY/MM/DD HH:MM"
+  const t = new Date(utc + tz * 3600000);
+  return `${t.getUTCFullYear()}/${pad(t.getUTCMonth()+1)}/${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}`;
+}
+function jieAt(utc) {                // 回傳 {prev, next}：出生前最後一個節、之後第一個節
+  const y = new Date(utc + 8*3600000).getUTCFullYear();
+  const all = [y-1, y, y+1].map(jieList).filter(Boolean).flat().sort((a, b) => a.utc - b.utc);
+  let prev = null, next = null;
+  for (const j of all) { if (j.utc <= utc) prev = j; else { next = j; break; } }
+  return { prev, next };
+}
+function pillarsAt(utc) {            // 年柱（立春）＋月柱（五虎遁）
+  const { prev } = jieAt(utc);
+  if (!prev) return null;
+  const lc = jieList(new Date(utc + 8*3600000).getUTCFullYear());
+  const yr = new Date(utc + 8*3600000).getUTCFullYear() - ((lc && utc < lc[1].utc) ? 1 : 0);
+  const yg = ((yr - 4) % 10 + 10) % 10, yz = ((yr - 4) % 12 + 12) % 12;
+  const mzIdx = ZHI12.indexOf(JIEQI12.zhi[prev.i]);          // 月支
+  const k = (mzIdx - 2 + 12) % 12;                             // 寅=0
+  const mg = ((yg % 5) * 2 + 2 + k) % 10;                      // 甲己之年丙作首
+  return { year: GAN10[yg] + ZHI12[yz], month: GAN10[mg] + ZHI12[mzIdx], prev };
+}
+function showJie(side, utc, tz, zone) {
+  const el = document.getElementById('jie' + side), info = document.getElementById('jieInfo' + side), warn = document.getElementById('jieWarn' + side);
+  if (!el) return;
+  const P = pillarsAt(utc), { prev, next } = jieAt(utc);
+  if (!P) { el.textContent = '—'; info.textContent = '超出交節表範圍(1800–2100)'; warn.textContent = ''; return; }
+  const tzTxt = `UTC${tz >= 0 ? '+' : ''}${tz}`;
+  el.textContent = `${P.year}年　${P.month}月`;
+  const mins = j => Math.round(Math.abs(utc - j.utc) / 60000);
+  const span = m => m >= 1440 ? `${Math.floor(m / 1440)} 天 ${Math.floor(m % 1440 / 60)} 小時` : fmtMin(m);
+  const offAt = j => (zone ? zoneOffsetAt(zone, j.utc) : null) ?? tz;
+  const when = j => { const o = offAt(j); return o === 8 ? `${fmtTzTime(j.utc, 8)}（UTC+8，同台灣時間）` : `${fmtTzTime(j.utc, o)}（當地 ${utcTxt(o)}）／${fmtTzTime(j.utc, 8)}（台灣時間）`; };
+  info.innerHTML = `${JIEQI12.names[prev.i]}後 ${span(mins(prev))}：${JIEQI12.names[prev.i]}交於 ${when(prev)}`;
+  const near = [prev, next].filter(j => j && mins(j) < 120).sort((a, b) => mins(a) - mins(b))[0];
+  warn.textContent = near
+    ? `⚠ 出生距離${JIEQI12.names[near.i]}交節只有 ${mins(near)} 分鐘，月柱${near.i === 1 ? '、年柱' : ''}取決於精確時刻：請確認出生證明的手錶時間與當時是否實施夏令時間。`
+    : '';
+}
+
 function calcOne(side) {
   const date = document.getElementById('date' + side).value;
   const time = document.getElementById('time' + side).value;
   const lon = parseFloat(document.getElementById('lon' + side).value) || 0;
   const hem = document.getElementById('hem' + side).value;
-  const tz = parseFloat(document.getElementById('tz' + side).value) || 0;
   if (!date || !time) return null;
 
   const [yy, mm, dd] = date.split('-').map(Number);
   const watchMin = minutesFromHM(time);
+  const { tz, zone } = autoTz(side, yy, mm, dd, watchMin);
   const gmtMin = watchMin - tz * 60;
   // Et 依 GMT 時刻計算(Meeus 含小時項);gmtMin 可能跨日,換算回當天 UT 小時
   const gmtHourUT = (((gmtMin % 1440) + 1440) % 1440) / 60;
@@ -845,6 +1217,7 @@ function calcOne(side) {
   document.getElementById('dateOut' + side).textContent = dateStr + (dayShift !== 0 ? ` (跨日 ${dayShift > 0 ? '+' : ''}${dayShift})` : '');
   document.getElementById('shichen' + side).textContent = shichen.name;
   document.getElementById('shichenRange' + side).textContent = shichen.range;
+  showJie(side, Date.UTC(yy, mm - 1, dd) + gmtMin * 60000, tz, zone);
 
   const gmtSignNote = tz >= 0 ? `(UTC+${tz})` : `(UTC${tz})`;
   const d3 = (x) => x.toFixed(3);
@@ -877,10 +1250,10 @@ function calcRange(side) {
   const startH = parseInt(document.getElementById('hour' + side).value, 10);
   const lon = parseFloat(document.getElementById('lon' + side).value) || 0;
   const hem = document.getElementById('hem' + side).value;
-  const tz = parseFloat(document.getElementById('tz' + side).value) || 0;
   if (!date) return null;
 
   const [yy, mm, dd] = date.split('-').map(Number);
+  const { tz } = autoTz(side, yy, mm, dd, startH * 60 + 60);
   const lonMin = lon * 4 * (hem === 'E' ? 1 : -1);
   // 偏移 = 真太陽時 − 手錶;Et 取時辰中點對應的 GMT 時刻
   const midTrue = startH * 60 + 60;
@@ -946,10 +1319,32 @@ document.getElementById('cityB').addEventListener('change', () => { applyCity('c
 document.getElementById('geoTabA').addEventListener('click', () => locateMe('A'));
 document.getElementById('geoTabB').addEventListener('click', () => locateMe('B'));
 
+['tzA', 'tzB'].forEach(id => document.getElementById(id).addEventListener('input', e => { e.target.dataset.zone = ''; e.target.dataset.manual = '1'; }));
 ['dateA','timeA','lonA','hemA','tzA','dateB','hourB','lonB','hemB','tzB'].forEach(id => {
   document.getElementById(id).addEventListener('input', compare);
   document.getElementById(id).addEventListener('change', compare);
 });
+
+function renderJq() {
+  const y = parseInt(document.getElementById('jqYear').value, 10);
+  const cn = document.getElementById('jqCountry').value, nm = document.getElementById('jqCity').value;
+  const city = (DATA[cn] || []).find(x => x.name === nm);
+  const zone = city ? city.zone : 'Asia/Taipei', tbl = document.getElementById('jqTable');
+  const std = zone ? zoneStdOffset(zone, y) : 8;
+  const L = jieList(y);
+  if (!L) { tbl.innerHTML = '<tr><td>請輸入 1800–2100 的年份</td></tr>'; return; }
+  const off = (y >= JIEQI12.official[0] && y <= JIEQI12.official[1]) ? '官方' : '推算';
+  tbl.innerHTML = `<tr><th>節</th><th>進入月</th><th>台灣時間 UTC+8</th><th>${nm || ''}當地手錶時間</th><th>來源</th></tr>` +
+    L.map(j => `<tr class="${j.i === 1 ? 'lichun' : ''}"><td>${JIEQI12.names[j.i]}${j.i === 1 ? '（換年）' : ''}</td><td>${JIEQI12.zhi[j.i]}月</td><td>${fmtTzTime(j.utc, 8)}</td><td>${(() => { const o = zone ? zoneOffsetAt(zone, j.utc) : 8; return `${fmtTzTime(j.utc, o)} <span style="color:#888;font-size:12px">${utcTxt(o)}${o > std ? ' 夏令時間' : ''}</span>`; })()}</td><td>${off}</td></tr>`).join('');
+}
+(function initJq() {
+  document.getElementById('jqYear').value = new Date().getFullYear();
+  fillCountry('jqCountry', '台灣'); fillCity('jqCountry', 'jqCity', '台北');
+  document.getElementById('jqYear').addEventListener('input', renderJq);
+  document.getElementById('jqCountry').addEventListener('change', () => { fillCity('jqCountry', 'jqCity'); renderJq(); });
+  document.getElementById('jqCity').addEventListener('change', renderJq);
+  renderJq();
+})();
 
 compare();
 </script>

@@ -356,11 +356,12 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
 
       <div class="step-block">
         <div class="step-head"><span class="step-num">3</span><span class="step-title">匯入宇宙均時差 Et(地球公轉誤差)</span></div>
-        <p class="step-desc">依出生日期自動計算當天的均時差,正值加上、負值扣除。</p>
+        <p class="step-desc">依出生日期與時刻(換成 GMT)計算當下的均時差,正值加上、負值扣除。</p>
         <div class="step-formula">
-          B = (N − 81) × 360° / 365<br>
-          Et = 9.87·sin(2B) − 7.53·cos(B) − 1.5·sin(B)<br>
-          <span style="color:#888780;">N 為一年中第幾天</span>
+          Et(度)= L₀ − 0.0057183° − α + Δψ·cos ε<br>
+          Et(分鐘)= Et(度)× 4<br>
+          <span style="color:#888780;">L₀ 太陽平黃經、α 太陽視赤經、Δψ 黃經章動、ε 黃赤交角;依 Jean Meeus《Astronomical Algorithms》§25、§28 計算,含 ΔT 修正。全年約 −14 至 +16 分鐘。</span><br>
+          <span style="color:#888780;">(常見的簡化式 Et = 9.87·sin2B − 7.53·cosB − 1.5·sinB 與完整公式最多相差約 1 分鐘,本工具不採用。)</span>
         </div>
       </div>
 
@@ -412,7 +413,7 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
         </tr>
         <tr>
           <td>交節時刻</td>
-          <td>日本國立天文台「曆要項」(2010–2027 官方)、astronomy-engine 天文推算(其餘年份)<br><span class="sub">推算值與官方核對 528 筆全部 ±1 分內;抽查 NASA JPL Horizons 星曆</span></td>
+          <td>日本國立天文台「曆要項」(<span class="jq-off">2010–2027</span> 官方)、astronomy-engine 天文推算(其餘年份)<br><span class="sub">推算值與官方核對 528 筆全部 ±1 分內;抽查 NASA JPL Horizons 星曆</span></td>
         </tr>
         <tr>
           <td>時辰對照</td>
@@ -550,7 +551,7 @@ input[type="text"][placeholder*="姓名"] { font-size: 12px; padding: 4px 8px; w
     它<b>不是真太陽時</b>：同一個時區內（例如中國大陸全境都用 UTC+8），交節時各地時鐘顯示同一個時間，月柱判斷都一樣；
     但各地真太陽時不同（例如烏魯木齊比北京慢約 1 小時 55 分，經度差 × 4 分），真太陽時只用來定<b>時辰</b>，請用上方換算器。</p>
     <table class="jq-table" id="jqTable"></table>
-    <p class="jq-sub" style="margin-top:8px">資料：2010–2027 日本國立天文台「曆要項」官方時刻；其餘年份為 astronomy-engine 天文推算，與官方核對 528 筆全部 ±1 分內，並抽查 NASA JPL 星曆。完整資料見 <a href="jieqi12.js">jieqi12.js</a>（1800–2100）。</p>
+    <p class="jq-sub" style="margin-top:8px">資料：<span class="jq-off">2010–2027</span> 日本國立天文台「曆要項」官方時刻；其餘年份為 astronomy-engine 天文推算，與官方核對 528 筆全部 ±1 分內，並抽查 NASA JPL 星曆。完整資料見 <a href="jieqi12.js">jieqi12.js</a>（1800–2100）。</p>
   </div>
 
   <div class="footer">
@@ -1338,6 +1339,7 @@ function renderJq() {
     L.map(j => `<tr class="${j.i === 1 ? 'lichun' : ''}"><td>${JIEQI12.names[j.i]}${j.i === 1 ? '（換年）' : ''}</td><td>${JIEQI12.zhi[j.i]}月</td><td>${fmtTzTime(j.utc, 8)}</td><td>${(() => { const o = zone ? zoneOffsetAt(zone, j.utc) : 8; return `${fmtTzTime(j.utc, o)} <span style="color:#888;font-size:12px">${utcTxt(o)}${o > std ? ' 夏令時間' : ''}</span>`; })()}</td><td>${off}</td></tr>`).join('');
 }
 (function initJq() {
+  document.querySelectorAll('.jq-off').forEach(e => { e.textContent = JIEQI12.official.join('–'); });
   document.getElementById('jqYear').value = new Date().getFullYear();
   fillCountry('jqCountry', '台灣'); fillCity('jqCountry', 'jqCity', '台北');
   document.getElementById('jqYear').addEventListener('input', renderJq);
